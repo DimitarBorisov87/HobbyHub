@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Hobby Communities</h2>
+    <a href="{% url 'communities:community_create' %}">Create a Community</a>
+
+    {% for community in communities %}
+        <article>
+            <h3>{{ community.name }}</h3>
+            <p>{{ community.description }}</p>
+
+            <form method="post" action="{% url 'communities:community_join' community.pk %}">
+                {% csrf_token %}
+                {% if user in community.members.all %}
+                    <p>You are already a member!</p>
+                {% else %}
+                    <button type="submit">Join Community</button>
+                {% endif %}
+            </form>
+        </article>
+    {% empty %}
+        <p>There are no communities yet.</p>
+    {% endfor %}
+{% endblock %}

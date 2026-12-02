@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Welcome to HobbyHub!</h2>
+    <p>Discover communities, meet people and share your hobbies.</p>
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+    {% else %}
+        <p>
+            <a href="{% url 'accounts:register' %}">Join HobbyHub</a>
+        </p>
+    {% endif %}
+{% endblock %}

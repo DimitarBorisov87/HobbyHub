@@ -1,3 +1,40 @@
 from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 
-# Create your views here.
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+from .forms import CommunityForm
+
+from django.views.generic import ListView
+from .models import Community
+from django.views.decorators.http import require_POST
+
+
+class CommunityListView(ListView):
+    model = Community
+    template_name = 'communities/community_list.html'
+    context_object_name = 'communities'
+
+    def get_queryset(self):
+        return Community.objects.prefetch_related('members')
+
+
+class CommunityCreateView(LoginRequiredMixin, CreateView):
+    model = Community
+    form_class = CommunityForm
+    template_name = 'communities/community_form.html'
+    success_url = reverse_lazy('communities:community_list')
+
+    def form_valid(self, form):
+        form.instance.creator = self.request.user
+        return super().form_valid(form)
+
+
+@login_required
+@require_POST
+def join_community(request, pk):
+    community = get_object_or_404(Community, pk=pk)
+    community.members.add(request.user)
+    return redirect('communities:community_list')
