@@ -10,6 +10,7 @@
         <h1>HobbyHub</h1>
         <nav>
         <a href="{% url 'communities:community_list' %}">Communities</a>
+        <a href="{% url 'events:event_list' %}">Events</a>
             {% if user.is_authenticated %}
                 <span>Hello, {{ user.username }}!</span>
                 <a href="{% url 'accounts:profile_edit' %}">My Profile</a>

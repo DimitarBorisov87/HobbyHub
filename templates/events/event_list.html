@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Upcoming Events</h2>
+    <a href="{% url 'events:event_create' %}">Create an Event</a>
+
+    {% for event in events %}
+        <article>
+            <h3>
+                <a href="{% url 'events:event_detail' event.pk %}">
+                    {{ event.title }}
+                </a>
+            </h3>
+
+            <p>{{ event.description }}</p>
+            <p>Date: {{ event.start_date }}</p>
+            <p>Location: {{ event.location }}</p>
+        </article>
+    {% empty %}
+        <p>There are no events yet.</p>
+    {% endfor %}
+{% endblock %}

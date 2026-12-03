@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>{{ event.title }}</h2>
+
+    <p>{{ event.description }}</p>
+    <p>Date: {{ event.start_date }}</p>
+    <p>Location: {{ event.location }}</p>
+    <p>Community: {{ event.community.name }}</p>
+    <p>Organizer: {{ event.organizer.username }}</p>
+
+    <a href="{% url 'events:event_list' %}">Back to Events</a>
+{% endblock %}
