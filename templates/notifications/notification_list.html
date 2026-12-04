@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>My Notifications</h2>
+
+    {% for notification in notifications %}
+        <article>
+            <p>{{ notification.message }}</p>
+            <small>{{ notification.created_at }}</small>
+
+            {% if notification.is_read %}
+                <span>Read</span>
+            {% else %}
+                <span>Unread</span>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>You have no notifications.</p>
+    {% endfor %}
+{% endblock %}

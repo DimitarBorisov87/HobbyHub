@@ -10,6 +10,7 @@ from .forms import CommunityForm
 from django.views.generic import ListView
 from .models import Community
 from django.views.decorators.http import require_POST
+from django.contrib.auth.mixins import UserPassesTestMixin
 
 
 class CommunityListView(ListView):
@@ -21,7 +22,7 @@ class CommunityListView(ListView):
         return Community.objects.prefetch_related('members')
 
 
-class CommunityCreateView(LoginRequiredMixin, CreateView):
+class CommunityCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Community
     form_class = CommunityForm
     template_name = 'communities/community_form.html'
@@ -30,6 +31,11 @@ class CommunityCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.creator = self.request.user
         return super().form_valid(form)
+
+    def test_func(self):
+        return self.request.user.groups.filter(
+            name='Community Moderators'
+        ).exists()
 
 
 @login_required

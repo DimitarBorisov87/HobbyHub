@@ -6,6 +6,11 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView
 from django.urls import reverse_lazy
 from .forms import EventForm
+from django.contrib.auth.mixins import UserPassesTestMixin
+
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from .serializers import EventSerializer
 
 
 class EventListView(ListView):
@@ -15,7 +20,7 @@ class EventListView(ListView):
     ordering = ['start_date']
 
 
-class EventCreateView(LoginRequiredMixin, CreateView):
+class EventCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Event
     form_class = EventForm
     template_name = 'events/event_form.html'
@@ -25,8 +30,19 @@ class EventCreateView(LoginRequiredMixin, CreateView):
         form.instance.organizer = self.request.user
         return super().form_valid(form)
 
+    def test_func(self):
+        return self.request.user.groups.filter(
+            name='Community Moderators'
+        ).exists()
+
 
 class EventDetailView(DetailView):
     model = Event
     template_name = 'events/event_detail.html'
     context_object_name = 'event'
+
+
+class EventListAPIView(generics.ListAPIView):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]

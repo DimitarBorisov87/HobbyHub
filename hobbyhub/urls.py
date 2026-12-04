@@ -10,4 +10,6 @@ urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
     path('communities/', include('communities.urls')),
     path('events/', include('events.urls')),
+    path('interactions/', include('interactions.urls')),
+    path('notifications/', include('notifications.urls')),
 ]

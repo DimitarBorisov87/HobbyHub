@@ -11,6 +11,10 @@
         <nav>
         <a href="{% url 'communities:community_list' %}">Communities</a>
         <a href="{% url 'events:event_list' %}">Events</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'notifications:notification_list' %}">Notifications</a>
+        {% endif %}
+
             {% if user.is_authenticated %}
                 <span>Hello, {{ user.username }}!</span>
                 <a href="{% url 'accounts:profile_edit' %}">My Profile</a>

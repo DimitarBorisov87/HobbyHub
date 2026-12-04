@@ -9,5 +9,28 @@
     <p>Community: {{ event.community.name }}</p>
     <p>Organizer: {{ event.organizer.username }}</p>
 
+    <h3>Comments</h3>
+
+    {% for comment in event.comments.all %}
+        <article>
+            <p>{{ comment.content }}</p>
+            <small>By {{ comment.author.username }}</small>
+
+            {% if user == comment.author %}
+                <a href="{% url 'interactions:comment_delete' comment.pk %}">
+                    Delete Comment
+                </a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'interactions:comment_create' event.pk %}">
+            Add a Comment
+        </a>
+    {% endif %}
+
     <a href="{% url 'events:event_list' %}">Back to Events</a>
 {% endblock %}

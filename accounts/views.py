@@ -8,6 +8,8 @@ from django.urls import reverse_lazy
 from .models import Profile
 from .forms import ProfileForm
 
+from django.contrib.auth.models import Group
+
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = Profile
@@ -25,3 +27,9 @@ class RegisterView(CreateView):
     form_class = CustomUserCreationForm
     template_name = 'accounts/register.html'
     success_url = reverse_lazy('login')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        members_group = Group.objects.get(name='Community Members')
+        self.object.groups.add(members_group)
+        return response
