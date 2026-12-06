@@ -8,6 +8,10 @@
         <article>
             <h3>{{ community.name }}</h3>
             <p>{{ community.description }}</p>
+            {% if user == community.creator %}
+                <a href="{% url 'communities:community_edit' community.pk %}">Edit Community</a>
+                <a href="{% url 'communities:community_delete' community.pk %}">Delete Community</a>
+            {% endif %}
 
             <form method="post" action="{% url 'communities:community_join' community.pk %}">
                 {% csrf_token %}

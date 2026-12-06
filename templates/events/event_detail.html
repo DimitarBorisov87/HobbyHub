@@ -9,6 +9,11 @@
     <p>Community: {{ event.community.name }}</p>
     <p>Organizer: {{ event.organizer.username }}</p>
 
+    {% if user == event.organizer %}
+        <a href="{% url 'events:event_edit' event.pk %}">Edit Event</a>
+        <a href="{% url 'events:event_delete' event.pk %}">Delete Event</a>
+    {% endif %}
+
     <h3>Comments</h3>
 
     {% for comment in event.comments.all %}

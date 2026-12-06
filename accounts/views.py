@@ -32,4 +32,5 @@ class RegisterView(CreateView):
         response = super().form_valid(form)
         members_group = Group.objects.get(name='Community Members')
         self.object.groups.add(members_group)
+        Profile.objects.create(user=self.object)
         return response
