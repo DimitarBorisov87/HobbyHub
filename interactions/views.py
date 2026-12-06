@@ -1,5 +1,6 @@
 from django.shortcuts import render
 
+from notifications.tasks import create_notification
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView
 from django.urls import reverse_lazy
@@ -12,8 +13,6 @@ from django.urls import reverse
 
 from django.views.generic import DeleteView
 from django.contrib.auth.mixins import UserPassesTestMixin
-
-from notifications.models import Notification
 
 
 class CommentCreateView(LoginRequiredMixin, CreateView):
@@ -46,9 +45,9 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
 
         event = self.object.event
         if event.organizer != self.request.user:
-            Notification.objects.create(
-                recipient=event.organizer,
-                message=f'{self.request.user.username} commented on your event: {event.title}'
+            create_notification.delay(
+                event.organizer_id,
+                f'{self.request.user.username} commented on your event: {event.title}'
             )
 
         return response
