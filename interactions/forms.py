@@ -10,6 +10,12 @@ class CommentForm(forms.ModelForm):
             'content': 'Your comment',
         }
 
+        widgets = {
+            'content': forms.Textarea(attrs={
+                'placeholder': 'Write your comment here...'
+            }),
+        }
+
     def clean_content(self):
         content = self.cleaned_data.get('content')
 

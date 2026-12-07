@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load community_tags %}
 
 {% block content %}
     <h2>Hobby Communities</h2>
@@ -8,6 +9,8 @@
         <article>
             <h3>{{ community.name }}</h3>
             <p>{{ community.description }}</p>
+            <p>Members: {{ community|member_count }}</p>
+
             {% if user == community.creator %}
                 <a href="{% url 'communities:community_edit' community.pk %}">Edit Community</a>
                 <a href="{% url 'communities:community_delete' community.pk %}">Delete Community</a>

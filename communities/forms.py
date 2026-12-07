@@ -16,6 +16,15 @@ class CommunityForm(forms.ModelForm):
             'is_private': 'Private community',
         }
 
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'placeholder': 'Enter a community name'
+            }),
+            'description': forms.Textarea(attrs={
+                'placeholder': 'Describe your community...'
+            }),
+        }
+
     def clean_name(self):
         name = self.cleaned_data.get('name')
 

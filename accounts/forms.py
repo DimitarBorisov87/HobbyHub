@@ -19,6 +19,24 @@ class ProfileForm(forms.ModelForm):
             'location': 'Enter your city or region.',
         }
 
+        widgets = {
+            'bio': forms.Textarea(attrs={
+                'placeholder': 'Tell us about yourself...'
+            }),
+            'location': forms.TextInput(attrs={
+                'placeholder': 'Enter your city or region'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'] = forms.CharField(
+            label='Username',
+            initial=self.instance.user.username,
+            disabled=True,
+            required=False
+        )
+
     def clean_bio(self):
         bio = self.cleaned_data.get('bio')
 

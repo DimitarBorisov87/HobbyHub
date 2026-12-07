@@ -17,7 +17,10 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     template_name = 'accounts/profile_form.html'
 
     def get_object(self, queryset=None):
-        return self.request.user.profile
+        profile, created = Profile.objects.get_or_create(
+            user=self.request.user
+        )
+        return profile
 
     def get_success_url(self):
         return self.request.path

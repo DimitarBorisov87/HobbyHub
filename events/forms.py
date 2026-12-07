@@ -14,6 +14,24 @@ class EventForm(forms.ModelForm):
             'location': 'Event location',
         }
 
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'placeholder': 'Enter an event title'
+            }),
+            'description': forms.Textarea(attrs={
+                'placeholder': 'Describe the event...'
+            }),
+            'location': forms.TextInput(attrs={
+                'placeholder': 'Enter the event location'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.pk:
+            self.fields['community'].disabled = True
+
     def clean_start_date(self):
         from django.utils import timezone
 
@@ -25,3 +43,15 @@ class EventForm(forms.ModelForm):
             )
 
         return start_date
+
+    def clean_title(self):
+        title = self.cleaned_data.get('title')
+
+        if len(title.strip()) < 3:
+            raise forms.ValidationError(
+                'Event title must contain at least 3 characters.'
+            )
+
+        return title
+
+

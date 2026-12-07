@@ -13,3 +13,9 @@ class NotificationForm(forms.ModelForm):
         help_texts = {
             'message': 'Write a short message (maximum 255 characters).',
         }
+
+        widgets = {
+            'message': forms.TextInput(attrs={
+                'placeholder': 'Enter notification message...'
+            }),
+        }
