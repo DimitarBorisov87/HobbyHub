@@ -51,7 +51,10 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
                     f'{self.request.user.username} commented on your event: {event.title}'
                 )
             except Exception:
-                pass
+                create_notification(
+                    event.organizer_id,
+                    f'{self.request.user.username} commented on your event: {event.title}'
+                )
 
         return response
 
