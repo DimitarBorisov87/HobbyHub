@@ -45,10 +45,13 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
 
         event = self.object.event
         if event.organizer != self.request.user:
-            create_notification.delay(
-                event.organizer_id,
-                f'{self.request.user.username} commented on your event: {event.title}'
-            )
+            try:
+                create_notification.delay(
+                    event.organizer_id,
+                    f'{self.request.user.username} commented on your event: {event.title}'
+                )
+            except Exception:
+                pass
 
         return response
 
